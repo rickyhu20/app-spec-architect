@@ -1,68 +1,76 @@
-# app-spec-architect（应用需求与架构引导师）
+# app-spec-architect
 
-> 在写下第一行代码之前，先让 AI 变成你的「技术合伙人」。
+**English** | [简体中文](README.zh-CN.md)
 
-`app-spec-architect` 是一个面向 AI 编程助手（Claude Code / Codex / Antigravity / Cursor 等）的 Agent Skill。通过分阶段引导提问、边界锁定、UI-First 视觉对齐与交付物拆解，将模糊的应用想法转化为无歧义的 `SPEC.md` 与分步开发指令（Phase 1～3）。
+> Turn your AI coding assistant into a restrained, experienced **technical co-founder** before a single line of business code is written.
 
-## 为什么需要它？
+`app-spec-architect` is an Agent Skill for AI coding assistants (Claude Code, Codex, Antigravity, Cursor, and any tool supporting Agent Skills). Through staged, focused questioning, boundary locking, UI-First alignment, and phased delivery planning, it transforms vague app ideas into an unambiguous `SPEC.md` and step-by-step execution prompts (Phase 1–3).
 
-直接对 AI 说「帮我做个极简、好用的 XX 应用」，通常会发生三件事：
+## Why Use This?
 
-- UI 充满塑料工程原型感
-- 需求越跑越偏，堆满第一版用不到的功能
-- 遇到平台或权限限制时，AI 静默降级交差，最后全得推倒重来
+When you tell an AI coding assistant *"build me a minimal, easy-to-use XX tool"*, three things usually go wrong:
 
-`app-spec-architect` 用 7 条硬护栏和 4 个阶段，把这些问题拦截在编码之前。
+- The UI looks like a generic engineering prototype.
+- Scope creeps into features nobody asked for in v1.
+- When a feature hits a platform or permission limitation, the AI silently degrades it and you only find out after everything is built.
 
-## 核心特性
+`app-spec-architect` prevents these failures before coding starts with **7 guardrails** and a **4-stage workflow**.
 
-- **严禁提前写代码**：确认最终视觉方案与 `SPEC.md` 前，不写任何业务功能代码。
-- **拒绝信息轰炸**：每轮严格控制在 3～4 个核心问题，每个问题附带 `[推荐]` 默认选项，支持回复「按推荐来」或触发 Fast-track 快速通道。
-- **对抗模糊形容词**：把「极简」「好用」「智能」「高级」翻译为具体的交互行为、状态变化与视觉参数。
-- **工程性价比纠偏**：及时指出「实现成本极高、体验收益很低」的需求，并收进 `Anti-Scope`。
-- **UI-First 视觉对齐**：支持参考图复刻、成熟产品对标，或在编码前先生成 2～3 套带 Hex 色值/圆角/字号的静态预览稿供选择。
-- **严禁静默降级**：任何环节发现已约定功能受限于平台机制、权限或技术条件无法完全实现，必须当场停下说明原因、影响边界与替代方案。
-- **静默探测工作区**：开聊前自动检查已有代码底座，有则直接沿用，跳过重复选型。
+## Key Features
 
-## 工作流（Workflow）
+- **No premature coding**: Business code is strictly forbidden until the final visual direction and `SPEC.md` are confirmed.
+- **No interrogation walls**: Strictly **3–4 core questions per round**. Every question comes with a `[Recommended]` default so you can reply "go with recommended" or trigger the **Fast-track** shortcut to generate the deliverables immediately.
+- **Kills vague adjectives**: Forces buzzwords like *"minimal"*, *"smart"*, *"clean"*, or *"premium"* to be translated into concrete interactions, state transitions, and visual parameters.
+- **Scope & ROI sanity checks**: Flags high-cost / low-value requests early and moves them into `Anti-Scope` with leaner MVP alternatives.
+- **UI-First visual alignment**: Locks visual quality before coding via three paths:
+  - Reference screenshots → extract layout, spacing, and color hierarchy.
+  - Benchmark products → reference 2–3 mature real-world apps.
+  - Static UI mockups → generate 2–3 visual previews with Hex colors, border radius, and typography scales to choose from.
+- **Zero silent degradation**: If any agreed feature turns out to be blocked or partially unsupported during planning, coding, or testing, the AI must **stop immediately**, explain the root cause and impact, and offer alternatives before continuing.
+- **Silent workspace probing**: Automatically checks existing config files (`package.json`, `pyproject.toml`, `Cargo.toml`, etc.) before asking questions, skipping redundant stack selection when a codebase already exists.
 
-1. **Step 0 — 静默探测工作区**：检查目录与配置文件（`package.json`、`pyproject.toml`、`Cargo.toml` 等）。
-2. **阶段一 — 核心闭环与运行形态**：确认核心路径、Anti-Scope 与运行形态（Web / 小程序 / 插件 / 桌面或 CLI）。
-3. **阶段二 — 数据结构、外部依赖与边界状态**：对齐核心实体、存储方案、外部 API 与空状态/异常/反馈。
-4. **阶段三 — 视觉锚点、UI 预览与技术栈**：通过截图、对标产品或静态预览稿锁定视觉规范，并确定开发栈与响应式要求。
-5. **阶段四 — 交付物生成与交接**：输出两份可直接落地的文档：
-   - `SPEC.md`：定位、MVP 路径、Anti-Scope、数据结构、外部依赖、视觉规范、边界状态、技术栈与可勾选验收清单。
-   - **分步开发指令（Phase 1～3）**：骨架与数据层 → UI 与交互打磨 → 自测与边界修复。
+## Workflow
 
-## 目录结构
+1. **Step 0 — Silent Workspace Probe**: Inspects the directory and existing stack configs.
+2. **Stage 1 — Core Loop & Platform**: Confirms core user journey, `Anti-Scope`, and runtime form (Web / Mini-Program / Extension / Desktop / CLI).
+3. **Stage 2 — Data Model, Dependencies & Edge States**: Aligns core entities, storage strategy, external APIs, empty states, validation errors, and feedback.
+4. **Stage 3 — Visual Anchor, UI Preview & Tech Stack**: Locks the visual reference, aesthetic/interaction micro-habits (no raw system emojis as UI button icons, progressive disclosure), stack, and responsive breakpoints.
+5. **Stage 4 — Deliverables & Handoff**: Generates two ready-to-use artifacts:
+   - `SPEC.md`: positioning, MVP path, `Anti-Scope`, data model, external dependencies, visual spec, edge states, tech stack, and a checkable **Acceptance Criteria** list.
+   - **Phased Execution Plan (Phase 1–3)**: Skeleton & Data Layer → UI & Interaction Polish → Self-Test & Edge-Case Fixes.
+
+## Repository Structure
 
 ```text
 app-spec-architect/
-├── SKILL.md                 # Skill 核心定义、护栏与 4 阶段工作流
+├── SKILL.md                 # Skill definition, guardrails & 4-stage workflow
 ├── references/
-│   └── templates.md         # SPEC.md 与 Phase 1～3 标准交付物模板
-├── README.md
+│   └── templates.md         # Standard templates for SPEC.md & Phase 1–3 prompts
+├── README.md                # English documentation
+├── README.zh-CN.md          # Chinese documentation
 └── LICENSE
 ```
 
-## 安装与使用
+## Installation & Usage
 
-将本仓库克隆到你的项目或全局 Skills 目录中：
+Clone this repository into your project or global skills directory:
 
 ```bash
-# 项目级（以 .agents/skills 为例）
+# Project-level (e.g. .agents/skills)
 git clone https://github.com/rickyhu20/app-spec-architect.git .agents/skills/app-spec-architect
 
-# 或 Claude Code 全局目录
+# Or Claude Code global skills directory
 git clone https://github.com/rickyhu20/app-spec-architect.git ~/.claude/skills/app-spec-architect
 ```
 
-然后在支持 Agent Skills 的工具中，直接描述你的应用想法即可触发，例如：
+Then simply describe your app idea in your AI coding assistant, for example:
 
-- 「我想做一个本地用的剪贴板历史管理工具，先帮我理需求和架构」
-- 「从 0 到 1 帮我设计一个轻量番茄钟 Web 应用，先写 SPEC」
+- *"I want to build a local clipboard history manager — help me clarify the requirements and write the SPEC first."*
+- *"Design a lightweight Pomodoro Web app from 0 to 1 before writing any code."*
 
-> **不适用场景**：需求已完全明确、仅需修改现有代码、局部 Bug 修复或纯技术问答。
+> **Note**: The current `SKILL.md` prompt instructions are written in Chinese and work well with Chinese-capable LLMs; bilingual or English-only `SKILL.md` variants are welcome via PR.
+>
+> **Do not use for**: well-defined bug fixes, direct edits to existing code, or pure Q&A.
 
 ## License
 
